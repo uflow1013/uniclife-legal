@@ -4,15 +4,15 @@ Static, dependency-free public pages for App Store Connect and Google Play Conso
 
 ## Pages and store fields
 
-After GitHub Pages is enabled for `ytwl1013/uniclife-legal`, use:
+After GitHub Pages is enabled for `uflow1013/uniclife-legal`, use:
 
 | Store field | URL |
 | --- | --- |
-| App Store Connect → App Privacy → Privacy Policy URL | `https://ytwl1013.github.io/uniclife-legal/privacy/` |
-| App Store Connect → App Privacy → User Privacy Choices URL (optional) | `https://ytwl1013.github.io/uniclife-legal/privacy-choices/` |
-| App Store Connect → App Information → Support URL | `https://ytwl1013.github.io/uniclife-legal/support/` |
-| Google Play Console → Store listing → Privacy policy | `https://ytwl1013.github.io/uniclife-legal/privacy/` |
-| Google Play Console → App content → Data safety → Account deletion URL | `https://ytwl1013.github.io/uniclife-legal/delete-account/` |
+| App Store Connect → App Privacy → Privacy Policy URL | `https://uflow1013.github.io/uniclife-legal/privacy/` |
+| App Store Connect → App Privacy → User Privacy Choices URL (optional) | `https://uflow1013.github.io/uniclife-legal/privacy-choices/` |
+| App Store Connect → App Information → Support URL | `https://uflow1013.github.io/uniclife-legal/support/` |
+| Google Play Console → Store listing → Privacy policy | `https://uflow1013.github.io/uniclife-legal/privacy/` |
+| Google Play Console → App content → Data safety → Account deletion URL | `https://uflow1013.github.io/uniclife-legal/delete-account/` |
 
 The English pages are the default language. Localized pages are generated for English (UK), German, French, Simplified Chinese, Portuguese (Portugal), Spanish (Spain), Italian, Dutch and Polish. For example, German privacy and privacy choices pages use `/privacy/de/` and `/privacy-choices/de/`. Each page includes a language switcher. Run `python3 scripts/generate_locales.py` after changing a file in `content/`, then commit the generated HTML as well as the source JSON. No build step is required on GitHub Pages.
 
@@ -31,9 +31,11 @@ The English pages are the default language. Localized pages are generated for En
 
 URLs are live only after Pages has deployed the relevant commit. Check each one without signing in before pasting it into a store console.
 
+After a GitHub account rename, the old Pages domain does not automatically redirect. Update existing URL fields in App Store Connect and Google Play Console to the addresses above; updating this repository does not update store settings.
+
 ## Publish with GitHub Pages
 
-1. Confirm that the GitHub repository `ytwl1013/uniclife-legal` is public and that the intended legal operator name and contact details on every page are accurate.
+1. Confirm that the GitHub repository `uflow1013/uniclife-legal` is public and that the intended legal operator name and contact details on every page are accurate.
 2. In this folder, run `git status`, `git add .`, `git commit -m "Add app privacy and support pages"`, then `git push -u origin main`. This folder is its own Git repository; run these commands inside `uniclife-legal`, not in the app repository.
 3. Open the GitHub repository → **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, branch **main**, folder **/(root)**, then **Save**.
 4. Wait for the Pages deployment to finish. GitHub says publication can take up to about 10 minutes. Open all five URLs in a signed-out/incognito browser; check page content, navigation and email links. Only then paste them into the store consoles.
