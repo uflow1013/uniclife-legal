@@ -16,6 +16,8 @@ After GitHub Pages is enabled for `uflow1013/uniclife-legal`, use:
 
 The English pages are the default language. Localized pages are generated for English (UK), German, French, Simplified Chinese, Portuguese (Portugal), Spanish (Spain), Italian, Dutch and Polish. For example, German privacy and privacy choices pages use `/privacy/de/` and `/privacy-choices/de/`. Each page includes a language switcher. Run `python3 scripts/generate_locales.py` after changing a file in `content/`, then commit the generated HTML as well as the source JSON. No build step is required on GitHub Pages.
 
+Every page includes a Download link in its header and footer, and the UnicLife brand links back to the app download page. Chinese pages return to `https://uflow1013.github.io/uniclife-keycabinet-app/zh-cn/`; other languages use the English download page. These links are maintained by `scripts/generate_locales.py`, including the hand-authored English pages and legal home page.
+
 | Store locale | URL suffix after `/privacy/`, `/privacy-choices/`, `/delete-account/` or `/support/` |
 | --- | --- |
 | English (United States) | no suffix |

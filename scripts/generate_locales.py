@@ -10,12 +10,41 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT = {path.stem: json.loads(path.read_text(encoding="utf-8")) for path in (ROOT / "content").glob("*.json")}
 SECTIONS = ("privacy", "privacy-choices", "delete-account", "support")
 EMAIL = "ytwl1013@gmail.com"
+DOWNLOAD_URL = "https://uflow1013.github.io/uniclife-keycabinet-app/"
+DOWNLOAD_LABELS = {
+    "en-us": "Download", "en-gb": "Download", "de": "App herunterladen",
+    "fr": "Télécharger", "zh-cn": "下载应用", "pt-pt": "Descarregar",
+    "es-es": "Descargar", "it": "Scarica", "nl": "Downloaden", "pl": "Pobierz aplikację",
+}
 LOCALE_ORDER = ("en-us", "en-gb", "de", "fr", "zh-cn", "pt-pt", "es-es", "it", "nl", "pl")
 LOCALE_NAMES = {
     "en-us": "English (US)", "en-gb": "English (UK)", "de": "Deutsch",
     "fr": "Français", "zh-cn": "简体中文", "pt-pt": "Português",
     "es-es": "Español", "it": "Italiano", "nl": "Nederlands", "pl": "Polski",
 }
+
+
+def with_download_navigation(source, locale):
+    """Keep an explicit route back to the app on every legal page."""
+    url = DOWNLOAD_URL + ("zh-cn/" if locale == "zh-cn" else "")
+    link = f'<a class="download-link" href="{url}">{escape(DOWNLOAD_LABELS[locale])}</a>'
+
+    def add_link(match):
+        # Replace our own link so repeated generation is safe.
+        existing = re.sub(r'<a class="download-link"[^>]*>.*?</a>', "", match.group(2))
+        return match.group(1) + link + existing + "</nav>"
+
+    source, nav_count = re.subn(
+        r'(<nav\b[^>]*aria-label="(?:Main navigation|Footer navigation)"[^>]*>)(.*?)</nav>',
+        add_link, source, flags=re.DOTALL,
+    )
+    source, brand_count = re.subn(
+        r'(<a class="brand" href=")[^"]*(">)',
+        lambda match: match.group(1) + url + match.group(2), source,
+    )
+    if nav_count != 2 or brand_count != 1:
+        raise ValueError(f"Could not update download navigation for {locale}")
+    return source
 
 
 def page_url(section, locale):
@@ -77,7 +106,7 @@ def main():
         for section in SECTIONS:
             destination = ROOT / section / locale / "index.html"
             destination.parent.mkdir(parents=True, exist_ok=True)
-            destination.write_text(shell(section, locale, renderers[section](locale)), encoding="utf-8")
+            destination.write_text(with_download_navigation(shell(section, locale, renderers[section](locale)), locale), encoding="utf-8")
     for section in SECTIONS:
         destination = ROOT / section / "index.html"
         source = destination.read_text(encoding="utf-8")
@@ -90,7 +119,9 @@ def main():
             source, count = re.subn(r'(<main class="wrap"><div class="hero">.*?</div>)', lambda match: match.group(1) + nav, source, count=1, flags=re.DOTALL)
             if count != 1:
                 raise ValueError(f"Could not insert language navigation into {destination}")
-        destination.write_text(source, encoding="utf-8")
+        destination.write_text(with_download_navigation(source, "en-us"), encoding="utf-8")
+    index = ROOT / "index.html"
+    index.write_text(with_download_navigation(index.read_text(encoding="utf-8"), "en-us"), encoding="utf-8")
     print(f"Generated {(len(LOCALE_ORDER) - 1) * len(SECTIONS)} localized pages")
 
 
